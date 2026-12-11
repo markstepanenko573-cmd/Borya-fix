@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "borya_fix",
+  "version": "${version}",
+  "name": "Borya Crash Fix",
+  "description": "Fixes attack damage crash.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.boryafix.BoryaFix"
+    ]
+  },
+  "mixins": [
+    "borya-fix.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.11",
+    "minecraft": "~1.21.1"
+  }
+}
