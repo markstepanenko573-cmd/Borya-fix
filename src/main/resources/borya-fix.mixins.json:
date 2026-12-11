@@ -1,4 +1,5 @@
 {
+  {
   "required": true,
   "package": "com.boryafix.mixin",
   "compatibilityLevel": "JAVA_21",
