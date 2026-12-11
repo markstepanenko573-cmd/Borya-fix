@@ -16,6 +16,10 @@ dependencies {
     mappings "net.fabricmc:yarn:1.21.1+build.3:v2"
     modImplementation "net.fabricmc:fabric-loader:0.15.11"
     modImplementation "net.fabricmc.fabric-api:fabric-api:0.102.0+1.21.1"
+    
+    // Подключаем локальные файлы Бори, которые мы загрузим в папку libs
+    modImplementation files("libs/borya-addon-1.0.0.jar")
+    modImplementation files("libs/mcfriend-1.0.0.jar")
 }
 
 processResources {
