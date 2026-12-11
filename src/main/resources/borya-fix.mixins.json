@@ -1,12 +1,18 @@
+package com.boryafix.mixin;
 
-  {
-  "required": true,
-  "package": "com.boryafix.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "mixins": [
-    "BoryaGuardianHelperMixin"
-  ],
-  "injectors": {
-    "defaultRequire": 1
-  }
+import net.minecraft.entity.LivingEntity;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(targets = "com.boryaaddon.ai.BoryaGuardianHelper")
+public class BoryaGuardianHelperMixin {
+
+    // Перехватываем метод, который вызывается для получения урона (из стека краша)
+    @Inject(method = "method_6121", at = @At("HEAD"), cancellable = true)
+    private void onGetAttackDamage(CallbackInfoReturnable<Double> cir) {
+        // Если урон не найден, возвращаем 0.0 вместо краша
+        cir.setReturnValue(0.0D);
+    }
 }
